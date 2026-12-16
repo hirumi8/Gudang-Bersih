@@ -33,6 +33,8 @@ class AlatKebersihanTest extends TestCase
 
     public function test_sample_inventory_seeder_updates_existing_items_without_duplicates(): void
     {
+        AlatKebersihan::query()->delete();
+
         AlatKebersihan::create([
             'nama_alat' => 'Pel Microfiber',
             'gambar' => 'images/tools/pel.svg',
@@ -128,7 +130,9 @@ class AlatKebersihanTest extends TestCase
             'lokasi_penyimpanan' => 'Gudang lantai 1',
         ])->assertRedirect(route('admin.alat.index'));
 
-        $alat = AlatKebersihan::firstOrFail();
+        $alat = AlatKebersihan::query()
+            ->where('nama_alat', 'Sapu ijuk')
+            ->firstOrFail();
         $gambarLama = $alat->gambar;
         Storage::disk('public')->assertExists($gambarLama);
 
